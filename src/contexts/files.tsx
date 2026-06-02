@@ -3,6 +3,8 @@ import {
   useContext,
   useEffect,
   useState,
+  useMemo,
+  useCallback,
   PropsWithChildren,
 } from "react";
 import { IFile } from "../types";
@@ -33,16 +35,25 @@ export const FilesProvider = ({
     setFiles(filesData);
   }, [filesData]);
 
-  const getChildren = (file: IFile): IFile[] => {
+  // Optimize: useCallback prevents getChildren from changing on every render
+  const getChildren = useCallback((file: IFile): IFile[] => {
     if (!file.isDirectory) return [];
 
     return files.filter(
       (child) => child.path === `${file.path}/${child.name}`
     );
-  };
+  }, [files]);
+
+  // Optimize: Memoize context value to prevent widespread re-renders of consumers
+  const value = useMemo(() => ({
+    files,
+    setFiles,
+    getChildren,
+    onError
+  }), [files, getChildren, onError]);
 
   return (
-    <FilesContext.Provider value={{ files, setFiles, getChildren, onError }}>
+    <FilesContext.Provider value={value}>
       {children}
     </FilesContext.Provider>
   );
