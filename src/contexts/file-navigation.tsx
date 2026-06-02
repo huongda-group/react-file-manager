@@ -109,22 +109,31 @@ export const FileNavigationProvider = ({
     setTempNewFolder(null);
   }, [currentPath]);
 
+  // Optimize: Memoize context value to prevent widespread re-renders of consumers
+  const value = useMemo(() => ({
+    currentPath,
+    setCurrentPath,
+    currentFolder,
+    currentPathFiles,
+    sortConfig,
+    setSortConfig,
+    onFolderChange,
+    editingFileId,
+    setEditingFileId,
+    tempNewFolder,
+    setTempNewFolder,
+  }), [
+    currentPath,
+    currentFolder,
+    currentPathFiles,
+    sortConfig,
+    onFolderChange,
+    editingFileId,
+    tempNewFolder
+  ]);
+
   return (
-    <FileNavigationContext.Provider
-      value={{
-        currentPath,
-        setCurrentPath,
-        currentFolder,
-        currentPathFiles,
-        sortConfig,
-        setSortConfig,
-        onFolderChange,
-        editingFileId,
-        setEditingFileId,
-        tempNewFolder,
-        setTempNewFolder,
-      }}
-    >
+    <FileNavigationContext.Provider value={value}>
       {children}
     </FileNavigationContext.Provider>
   );
