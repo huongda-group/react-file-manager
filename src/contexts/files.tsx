@@ -2,6 +2,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
+  useCallback,
   useState,
   PropsWithChildren,
 } from "react";
@@ -33,16 +35,23 @@ export const FilesProvider = ({
     setFiles(filesData);
   }, [filesData]);
 
-  const getChildren = (file: IFile): IFile[] => {
+  // ⚡ Bolt: Memoize getChildren to maintain referential equality
+  const getChildren = useCallback((file: IFile): IFile[] => {
     if (!file.isDirectory) return [];
 
     return files.filter(
       (child) => child.path === `${file.path}/${child.name}`
     );
-  };
+  }, [files]);
+
+  // ⚡ Bolt: Memoize context value to prevent widespread rendering cascades
+  const contextValue = useMemo(
+    () => ({ files, setFiles, getChildren, onError }),
+    [files, getChildren, onError]
+  );
 
   return (
-    <FilesContext.Provider value={{ files, setFiles, getChildren, onError }}>
+    <FilesContext.Provider value={contextValue}>
       {children}
     </FilesContext.Provider>
   );

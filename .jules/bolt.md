@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing Memoization in React Context Providers
+**Learning:** The application heavily relies on React Contexts for state management (FilesContext, SelectionContext, FileNavigationContext, ClipBoardContext, LayoutContext), but passes un-memoized object literals directly to the Provider's `value` prop. This causes every consumer to re-render whenever the Provider component re-renders, even if the underlying state hasn't changed, severely impacting performance due to rendering cascades.
+**Action:** Always wrap Context Provider values in `useMemo` and wrap any functions passed into the context value with `useCallback` to maintain referential equality and prevent widespread rendering cascades.
