@@ -1,6 +1,8 @@
 import {
   createContext,
   useContext,
+  useMemo,
+  useCallback,
   useState,
   PropsWithChildren,
 } from "react";
@@ -41,7 +43,8 @@ export const ClipBoardProvider = ({
   const [clipBoard, setClipBoard] = useState<ICloneItem | null>(null);
   const { selectedFiles, setSelectedFiles } = useSelection();
 
-  const handleCutCopy = (isMoving: boolean) => {
+  // Memoize `handleCutCopy` to prevent recreating the function on every render
+  const handleCutCopy = useCallback((isMoving: boolean) => {
     setClipBoard({
       files: selectedFiles,
       isMoving: isMoving,
@@ -52,10 +55,11 @@ export const ClipBoardProvider = ({
     } else {
       if (onCopy) onCopy(selectedFiles);
     }
-  };
+  }, [selectedFiles, onCut, onCopy]);
 
   // Todo: Show error if destination folder already has file(s) with the same name
-  const handlePasting = (destinationFolder: IFile | null) => {
+  // Memoize `handlePasting` to prevent recreating the function on every render
+  const handlePasting = useCallback((destinationFolder: IFile | null) => {
     if (destinationFolder && !destinationFolder.isDirectory) return;
 
     if (clipBoard) {
@@ -75,12 +79,16 @@ export const ClipBoardProvider = ({
       }
       setSelectedFiles([]);
     }
-  };
+  }, [clipBoard, onPaste, setSelectedFiles]);
+
+  // Memoize provider value to prevent re-render cascades in consumer components
+  const value = useMemo(
+    () => ({ clipBoard, setClipBoard, handleCutCopy, handlePasting }),
+    [clipBoard, setClipBoard, handleCutCopy, handlePasting]
+  );
 
   return (
-    <ClipBoardContext.Provider
-      value={{ clipBoard, setClipBoard, handleCutCopy, handlePasting }}
-    >
+    <ClipBoardContext.Provider value={value}>
       {children}
     </ClipBoardContext.Provider>
   );

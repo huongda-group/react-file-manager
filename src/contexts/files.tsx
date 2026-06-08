@@ -2,6 +2,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
+  useCallback,
   useState,
   PropsWithChildren,
 } from "react";
@@ -33,16 +35,26 @@ export const FilesProvider = ({
     setFiles(filesData);
   }, [filesData]);
 
-  const getChildren = (file: IFile): IFile[] => {
-    if (!file.isDirectory) return [];
+  // Memoize `getChildren` to prevent recreating the function on every render
+  const getChildren = useCallback(
+    (file: IFile): IFile[] => {
+      if (!file.isDirectory) return [];
 
-    return files.filter(
-      (child) => child.path === `${file.path}/${child.name}`
-    );
-  };
+      return files.filter(
+        (child) => child.path === `${file.path}/${child.name}`
+      );
+    },
+    [files]
+  );
+
+  // Memoize provider value to prevent re-render cascades in consumer components
+  const value = useMemo(
+    () => ({ files, setFiles, getChildren, onError }),
+    [files, setFiles, getChildren, onError]
+  );
 
   return (
-    <FilesContext.Provider value={{ files, setFiles, getChildren, onError }}>
+    <FilesContext.Provider value={value}>
       {children}
     </FilesContext.Provider>
   );

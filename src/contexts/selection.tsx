@@ -2,6 +2,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useMemo,
+  useCallback,
   useState,
   PropsWithChildren,
 } from "react";
@@ -33,16 +35,21 @@ export const SelectionProvider = ({
   useEffect(() => {
 
     onSelectionChange?.(selectedFiles);
-  }, [selectedFiles]);
+  }, [selectedFiles, onSelectionChange]);
 
-  const handleDownload = () => {
+  // Memoize `handleDownload` to prevent recreating the function on every render
+  const handleDownload = useCallback(() => {
     validateApiCallback(onDownload, "onDownload", selectedFiles);
-  };
+  }, [onDownload, selectedFiles]);
+
+  // Memoize provider value to prevent re-render cascades in consumer components
+  const value = useMemo(
+    () => ({ selectedFiles, setSelectedFiles, handleDownload }),
+    [selectedFiles, setSelectedFiles, handleDownload]
+  );
 
   return (
-    <SelectionContext.Provider
-      value={{ selectedFiles, setSelectedFiles, handleDownload }}
-    >
+    <SelectionContext.Provider value={value}>
       {children}
     </SelectionContext.Provider>
   );

@@ -1,0 +1,3 @@
+## 2024-06-08 - Context Provider Re-render Cascades
+**Learning:** The application extensively uses React Contexts (e.g., `FilesContext`, `SelectionContext`, `FileNavigationContext`, `LayoutContext`, `ClipBoardContext`) for state management. The context values and their containing functions were not memoized. This causes the object references to be recreated on every render of the provider, triggering a re-render cascade across all consumer components even if the underlying state hasn't changed.
+**Action:** Always wrap Context provider values in `useMemo` and functions passed to context in `useCallback` to prevent widespread performance bottlenecks.
