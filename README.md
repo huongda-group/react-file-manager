@@ -94,6 +94,7 @@ type File = {
 | `acceptedFileTypes`      | string                                                                                                                          | (Optional) A comma-separated list of allowed file extensions for uploading specific file types (e.g., `.txt, .png, .pdf`). If omitted, all file types are accepted.                                                                                                                                                                                                                                                                                                                                                             |
 | `className`              | string                                                                                                                          | CSS class names to apply to the FileManager root element.                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `collapsibleNav`         | boolean                                                                                                                         | Enables a collapsible navigation pane on the left side. When `true`, a toggle will be shown to expand or collapse the navigation pane. `default: false`.                                                                                                                                                                                                                                                                                                                                                                        |
+| `columns`                  | Array<[FileManagerColumn](#-custom-columns)>                                                                                                 | (Optional) An array of custom column configurations to display in the list view. Allows extending the file manager with additional data columns.                                                                                                                                                                                                                                                                                                                                                                            |
 | `defaultNavExpanded`     | boolean                                                                                                                         | Sets the default expanded (`true`) or collapsed (`false`) state of the navigation pane when `collapsibleNav` is enabled. This only affects the initial render. `default: true`.                                                                                                                                                                                                                                                                                                                                                 |
 | `enableFilePreview`      | boolean                                                                                                                         | A boolean flag indicating whether to use the default file previewer in the file manager `default: true`.                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | `filePreviewPath`        | string                                                                                                                          | The base URL for file previews e.g.`https://example.com`, file path will be appended automatically to it i.e. `https://example.com/yourFilePath`.                                                                                                                                                                                                                                                                                                                                                                               |
@@ -301,6 +302,61 @@ function App() {
 - After that, folder changes are driven by `onFolderChange`.
 - If you want to keep the path in sync with user navigation, use a controlled state (as shown
   above).
+
+## 📑 Custom Columns
+
+You can extend the file manager's List View with custom columns by passing the `columns` prop. This allows you to render completely arbitrary content, such as custom status tags, user actions, or extra metadata, seamlessly integrated with the built-in column width resizing system.
+
+### Custom Column Interface
+
+```typescript
+export interface FileManagerColumn {
+  id: string;
+  title: React.ReactNode;
+  width?: number; // Optional default width
+  minWidth?: number; // Optional minimum width when resizing
+  maxWidth?: number; // Optional maximum width when resizing
+  sortable?: boolean; // Determines if the column header is clickable for sorting
+  render?: (
+    file: IFile,
+    context: {
+      index: number;
+      selected: boolean;
+    }
+  ) => React.ReactNode;
+}
+```
+
+### Usage Example
+
+```jsx
+import { FileManager } from "@huongda-group/react-file-manager";
+
+const customColumns = [
+  {
+    id: "processing",
+    title: "Processing Status",
+    width: 200,
+    sortable: false,
+    render: (file) => (
+      <span style={{ color: file.status === "completed" ? "green" : "orange" }}>
+        {file.status === "completed" ? "Completed" : "Processing..."}
+      </span>
+    )
+  }
+];
+
+function App() {
+  return (
+    <FileManager
+      files={files}
+      columns={customColumns}
+    />
+  );
+}
+```
+
+_Note: Custom columns are only visible in the List layout and do not break the Grid layout._
 
 ## ©️ License
 

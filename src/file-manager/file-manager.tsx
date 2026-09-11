@@ -17,7 +17,7 @@ import { ThemeProvider } from "../contexts/theme";
 import { formatDate as defaultFormatDate } from "../utils/format-date";
 import "../styles/variables.css";
 import "../file-manager/file-manager.css";
-import { IFile } from "../types";
+import { IFile, FileManagerColumn } from "../types";
 interface ICallbackResult {
   status: boolean;
   message: string;
@@ -38,6 +38,7 @@ interface IPermissions {
 
 interface FileManagerProps {
   files: IFile[];
+  columns?: FileManagerColumn[];
   onUpload?: (file: File) => Promise<any>;
   isLoading?: boolean;
   onCreateFolder?: (name: string, parent: IFile | null) => void;
@@ -99,6 +100,7 @@ const defaultPermissions: IPermissions = {
 
 const FileManager: React.FC<FileManagerProps> = ({
   files,
+  columns,
   onUpload,
   isLoading,
   onCreateFolder,
@@ -293,6 +295,7 @@ const FileManager: React.FC<FileManagerProps> = ({
                           setNavigationPaneOpen={setNavigationPaneOpen}
                         />
                         <FileList
+                          columns={columns}
                           onCreateFolder={onCreateFolder}
                           onRename={onRename}
                           onFileOpen={onFileOpen}

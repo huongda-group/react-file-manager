@@ -1,3 +1,5 @@
+import React from "react";
+
 export interface IFile {
   _id: string;
   name: string;
@@ -19,4 +21,20 @@ export interface IApiResponse<T = any> {
   data?: T;
   message?: string;
   [key: string]: any;
+}
+
+export interface FileManagerColumn {
+  id: string;
+  title: React.ReactNode;
+  width?: number;
+  minWidth?: number;
+  maxWidth?: number;
+  sortable?: boolean;
+  render?: (
+    file: IFile,
+    context: {
+      index: number;
+      selected: boolean;
+    }
+  ) => React.ReactNode;
 }
