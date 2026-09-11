@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Custom Columns**: New `columns` prop to render custom, configurable, and sortable columns alongside the built-in list view columns.
+- **Keyboard Shortcuts Menu**: Added a new modal listing all keyboard shortcuts, accessible by pressing `?` (Shift + /).
+
+### Fixed
+- Prevented an infinite loop ("Maximum update depth exceeded") that occurred when creating a new folder.
 
 ## [2.0.0] - 2026-01-29
 
