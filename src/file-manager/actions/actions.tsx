@@ -6,6 +6,7 @@ import ChmodAction from "../../file-manager/actions/chmod/chmod";
 import CompressAction from "../../file-manager/actions/compress/compress";
 import DecompressAction from "../../file-manager/actions/decompress/decompress";
 import PreviewFileAction from "../../file-manager/actions/preview-file/preview-file";
+import ShortcutsAction from "../../file-manager/actions/shortcuts/shortcuts";
 import { useSelection } from "../../contexts/selection";
 import { useShortcutHandler } from "../../hooks/use-shortcut-handler";
 import { useTranslation } from "../../contexts/translation";
@@ -135,6 +136,11 @@ const Actions: React.FC<ActionsProps> = ({
         <></>
       ),
       width: "30%",
+    },
+    shortcuts: {
+      title: "Keyboard Shortcuts",
+      component: <ShortcutsAction />,
+      width: "400px",
     },
   };
 

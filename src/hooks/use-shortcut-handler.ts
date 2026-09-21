@@ -95,7 +95,12 @@ export const useShortcutHandler = (
     setActiveLayout("list");
   };
 
+  const triggerShortcuts = () => {
+    triggerAction.show("shortcuts");
+  };
+
   // Keypress detection will be disbaled when some Action is in active state.
+  useKeyPress(shortcuts.showShortcuts, triggerShortcuts, triggerAction.isActive);
   useKeyPress(shortcuts.createFolder, triggerCreateFolder, triggerAction.isActive);
   useKeyPress(shortcuts.uploadFiles, triggerUploadFiles, triggerAction.isActive);
   useKeyPress(shortcuts.cut, triggerCutItems, triggerAction.isActive);

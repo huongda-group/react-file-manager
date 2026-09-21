@@ -9,7 +9,7 @@ import useFileList from "../../file-manager/file-list/use-file-list";
 import FilesHeader from "../../file-manager/file-list/files-header";
 import { useTranslation } from "../../contexts/translation";
 import "../../file-manager/file-list/file-list.css";
-import { IFile } from "../../types";
+import { IFile, FileManagerColumn } from "../../types";
 import { IUseTriggerActionReturn } from "../../hooks/use-trigger-action";
 
 interface IPermissions {
@@ -26,6 +26,7 @@ interface IPermissions {
 }
 
 interface FileListProps {
+  columns?: FileManagerColumn[];
   onCreateFolder?: (name: string, parent: IFile | null) => void;
   onRename?: (file: IFile, newName: string) => void;
   onFileOpen: (file: IFile) => void;
@@ -39,6 +40,7 @@ interface FileListProps {
 }
 
 const FileList: React.FC<FileListProps> = ({
+  columns = [],
   onCreateFolder,
   onRename,
   onFileOpen,
@@ -78,12 +80,17 @@ const FileList: React.FC<FileListProps> = ({
 
   const contextMenuRef = useDetectOutsideClick(() => setVisible(false));
 
-  const { columnWidths, handleMouseDown } = useTableResize({
+  const initialWidths: Record<string, number> = {
     name: 300,
     modified: 150,
     size: 100,
     permissions: 100,
+  };
+  columns.forEach((col) => {
+    initialWidths[col.id] = col.width || 150;
   });
+
+  const { columnWidths, handleMouseDown } = useTableResize(initialWidths);
 
   const handleSort = (key: string) => {
     let direction: "asc" | "desc" = "asc";
@@ -102,6 +109,7 @@ const FileList: React.FC<FileListProps> = ({
     >
       {activeLayout === "list" && (
         <FilesHeader
+          columns={columns}
           unselectFiles={unselectFiles}
           onSort={handleSort}
           sortConfig={sortConfig}
@@ -117,6 +125,7 @@ const FileList: React.FC<FileListProps> = ({
               key={file.key || index} // Preferred key from file if available (e.g. from creation)
               index={index}
               file={file}
+              columns={columns}
               onCreateFolder={onCreateFolder}
               onRename={onRename}
               onFileOpen={onFileOpen}

@@ -144,6 +144,7 @@
 .hdgrfm-files.hdgrfm-list .hdgrfm-modified-date,
 .hdgrfm-files.hdgrfm-list .hdgrfm-file-permissions,
 .hdgrfm-files.hdgrfm-list .hdgrfm-size,
+.hdgrfm-files.hdgrfm-list .hdgrfm-custom-column-cell,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header > div {
   padding: 8px;
   box-sizing: border-box;
@@ -267,7 +268,8 @@
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-name,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-date,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-permissions,
-.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size {
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size,
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-custom-column-header {
   cursor: pointer;
   user-select: none;
 }
@@ -275,14 +277,16 @@
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-name:hover,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-date:hover,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-permissions:hover,
-.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size:hover {
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size:hover,
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-custom-column-header[style*="cursor: pointer"]:hover {
   background-color: rgba(0, 0, 0, 0.05);
 }
 
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-name.hdgrfm-active,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-date.hdgrfm-active,
 .hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-permissions.hdgrfm-active,
-.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size.hdgrfm-active {
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-file-size.hdgrfm-active,
+.hdgrfm-files.hdgrfm-list .hdgrfm-files-header .hdgrfm-custom-column-header.hdgrfm-active {
   color: var(--fm-primary-color);
 }
 

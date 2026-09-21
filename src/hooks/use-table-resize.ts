@@ -1,13 +1,8 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 
-export type ColumnId = 'name' | 'modified' | 'size' | 'permissions';
+export type ColumnId = string;
 
-export interface ColumnWidths {
-    name: number;
-    modified: number;
-    size: number;
-    permissions: number;
-}
+export type ColumnWidths = Record<string, number>;
 
 const MIN_WIDTH = 50; // pixels
 

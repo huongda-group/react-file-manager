@@ -68,6 +68,7 @@ const useFileList = (
     onFolderChange,
     setTempNewFolder,
     setEditingFileId,
+    tempNewFolder,
   } = useFileNavigation();
   const { activeLayout, setActiveLayout } = useLayout();
   const t = useTranslation();
@@ -287,6 +288,7 @@ const useFileList = (
   ];
 
   const handleFolderCreating = useCallback(() => {
+    if (tempNewFolder) return;
     const newFile: IFile = {
       _id: "temp-id-" + Date.now(),
       name: duplicateNameHandler("New Folder", true, currentPathFiles),
@@ -299,7 +301,7 @@ const useFileList = (
       key: "temp-" + new Date().valueOf().toString(),
     };
     setTempNewFolder(newFile);
-  }, [currentPathFiles, currentPath, setTempNewFolder]);
+  }, [currentPathFiles, currentPath, setTempNewFolder, tempNewFolder]);
 
   const handleItemRenaming = useCallback(() => {
     const lastFileIndex = selectedFileIndexes[selectedFileIndexes.length - 1];

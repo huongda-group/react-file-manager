@@ -10,13 +10,14 @@ import { useSelection } from "../../contexts/selection";
 import { useClipBoard } from "../../contexts/clipboard";
 import { useLayout } from "../../contexts/layout";
 import Checkbox from "../../components/checkbox/checkbox";
-import { IFile } from "../../types";
+import { IFile, FileManagerColumn } from "../../types";
 import { IUseTriggerActionReturn } from "../../hooks/use-trigger-action";
 import { ColumnWidths } from "../../hooks/use-table-resize";
 
 const dragIconSize = 50;
 
 interface FileItemProps {
+  columns?: FileManagerColumn[];
   index: number;
   file: IFile;
   onCreateFolder?: (name: string, parent: IFile | null) => void;
@@ -34,6 +35,7 @@ interface FileItemProps {
 }
 
 const FileItem: React.FC<FileItemProps> = ({
+  columns = [],
   index,
   file,
   onCreateFolder,
@@ -323,6 +325,15 @@ const FileItem: React.FC<FileItemProps> = ({
           >
             {file?.size && file.size > 0 ? getDataSize(file?.size) : ""}
           </div>
+          {columns.map((col) => (
+            <div
+              key={col.id}
+              className="hdgrfm-custom-column-cell"
+              style={{ width: columnWidths[col.id] || col.width || 150 }}
+            >
+              {col.render ? col.render(file, { index, selected: fileSelected }) : null}
+            </div>
+          ))}
         </>
       )}
 
